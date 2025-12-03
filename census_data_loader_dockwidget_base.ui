@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>CensusDataLoaderDockWidget</class>
+ <widget class="QDockWidget" name="CensusDataLoaderDockWidget">
+  <property name="windowTitle">
+   <string>Census Data Loader</string>
+  </property>
+  <widget class="QWidget" name="dockWidgetContents">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+      <widget class="QGroupBox" name="datasetGroup">
+       <property name="title">
+        <string>Dataset</string>
+       </property>
+       <layout class="QFormLayout" name="formLayout">
+        <item row="0" column="0">
+         <widget class="QLabel" name="datasetLabel">
+          <property name="text">
+           <string>Dataset path</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QComboBox" name="datasetCombo">
+          <property name="editable">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="yearLabel">
+          <property name="text">
+           <string>ACS vintage</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QComboBox" name="yearCombo"/>
+        </item>
+        <item row="2" column="0">
+         <widget class="QLabel" name="groupLabel">
+          <property name="text">
+           <string>Table group</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QComboBox" name="groupCombo"/>
+        </item>
+       </layout>
+      </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="variablesGroup">
+      <property name="title">
+       <string>Variables</string>
+      </property>
+      <layout class="QGridLayout" name="verticalLayout_2">
+       <item row="0" column="0">
+        <widget class="QLineEdit" name="variableSearchEdit">
+         <property name="placeholderText">
+          <string>Search variables...</string>
+         </property>
+         <property name="clearButtonEnabled">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QListWidget" name="variablesList">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>150</height>
+          </size>
+         </property>
+         <property name="alternatingRowColors">
+          <bool>true</bool>
+         </property>
+         <property name="selectionMode">
+          <enum>QAbstractItemView::ExtendedSelection</enum>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <layout class="QHBoxLayout" name="horizontalLayout">
+         <item>
+          <widget class="QPushButton" name="selectAllVariablesButton">
+           <property name="text">
+            <string>Select all</string>
+           </property>
+           <property name="toolTip">
+            <string>Select all visible variables</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="clearVariablesButton">
+           <property name="text">
+            <string>Clear</string>
+           </property>
+           <property name="toolTip">
+            <string>Clear all selections</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QLabel" name="variableCountLabel">
+           <property name="text">
+            <string/>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLineEdit" name="customVariablesEdit">
+         <property name="placeholderText">
+          <string>Additional variable IDs (comma separated)</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QgsCollapsibleGroupBox" name="advancedOptionsGroup">
+      <property name="title">
+       <string>Advanced Options</string>
+      </property>
+      <property name="collapsed">
+       <bool>true</bool>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_advanced">
+       <item>
+        <widget class="QLabel" name="customQueryLabel">
+         <property name="text">
+          <string>Custom query parameters</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPlainTextEdit" name="customQueryEdit">
+         <property name="placeholderText">
+          <string>Optional advanced parameters, e.g. predicates=some:value&amp;moe=true. Line breaks or ampersands are accepted.</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="geographyGroup">
+      <property name="title">
+       <string>Geography</string>
+      </property>
+      <layout class="QGridLayout" name="gridLayout_2">
+       <item row="0" column="0">
+        <widget class="QLabel" name="levelLabel">
+         <property name="text">
+          <string>Data level</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1" colspan="2">
+        <widget class="QComboBox" name="levelCombo"/>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="stateLabel">
+         <property name="text">
+          <string>Filter by state</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QComboBox" name="stateCombo"/>
+       </item>
+       <item row="1" column="2">
+        <widget class="QPushButton" name="refreshGeographiesButton">
+         <property name="text">
+          <string>Reload</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="countyLabel">
+         <property name="text">
+          <string>Filter by county</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1" colspan="2">
+        <widget class="QComboBox" name="countyCombo"/>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="tractLabel">
+         <property name="text">
+          <string>Filter by tract</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1" colspan="2">
+        <widget class="QComboBox" name="tractCombo"/>
+       </item>
+       <item row="4" column="0">
+        <widget class="QLabel" name="blockLabel">
+         <property name="text">
+          <string>Filter by block group</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="1" colspan="2">
+        <widget class="QComboBox" name="blockCombo"/>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QgsCollapsibleGroupBox" name="selectionGroup">
+      <property name="title">
+       <string>Selected areas (optional)</string>
+      </property>
+      <property name="collapsed">
+       <bool>true</bool>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_4">
+       <item>
+        <widget class="QLabel" name="selectionHelpLabel">
+         <property name="text">
+          <string>Use Add to store the current geography selection. During download, every stored selection will be requested (e.g., California → Santa Clara County → all tracts).</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QListWidget" name="selectedAreasList">
+         <property name="selectionMode">
+          <enum>QAbstractItemView::ExtendedSelection</enum>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayoutSelections">
+         <item>
+          <widget class="QPushButton" name="addSelectionButton">
+           <property name="text">
+            <string>Add selection</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="removeSelectionButton">
+           <property name="text">
+            <string>Remove</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="clearSelectionsButton">
+           <property name="text">
+            <string>Clear all</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="selectionSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="tigerGroup">
+      <property name="title">
+       <string>Spatial output</string>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayoutTiger">
+       <item>
+        <widget class="QCheckBox" name="loadTigerCheckBox">
+         <property name="text">
+          <string>Download TIGER geometry for the selected areas and join results (may take longer)</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="tigerHintLabel">
+         <property name="text">
+          <string>When enabled, the plugin downloads the relevant TIGER/Line shapefiles (per state) and automatically joins your ACS attributes to the geometry.</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout_2">
+      <item>
+       <widget class="QPushButton" name="downloadButton">
+        <property name="text">
+         <string>Download and load layer</string>
+        </property>
+        <property name="minimumWidth">
+         <number>180</number>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="horizontalSpacer_2">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QLabel" name="statusLabel">
+        <property name="text">
+         <string>Ready</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

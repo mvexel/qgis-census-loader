@@ -1,0 +1,19 @@
+[general]
+name=Census Data Loader
+description=Download American Community Survey statistics from the Census API.
+about=Census Data Loader connects to the Census API, lets you pick geography levels (state, county, tract, block group), select ACS variables, loads the resulting data and the relevant TIGER boundary data, performs attribute joins and adds the result as a new layer. Alternatively, it can produce an attribute-only layer you can join with existing geometries in your project. 
+version=0.1.0
+qgisMinimumVersion=3.34
+qgisMaximumVersion=3.99
+author=Martijn van Exel
+email=mvexel@gmail.com
+icon=icon.svg
+homepage=https://github.com/mvexel/qgis-census-loader
+tracker=https://github.com/mvexel/qgis-census-loader/issues
+repository=https://github.com/mvexel/qgis-census-loader.git
+category=Plugins
+tags=census,acs,data,demographics,unitedstates,census
+changelog=Initial version. Feedback and testing very welcome.
+experimental=True
+deprecated=False
+hasProcessingProvider=no
